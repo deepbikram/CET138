@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Fundamentals · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Use JavaScript to update a heading, validate a form and calculate a shopping cart total.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico?v=logo3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo3">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="main.js?v=30a8e20ca44c" defer></script>
+</head>
+<body class="page page-javascript" id="top" data-page="javascript">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html" aria-current="page">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">JavaScript</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">JavaScript Fundamentals</h1>
+          <p class="lede">When a customer changes a quantity, the shopping cart needs to display the new total. I use this example to explain how JavaScript handles a click, updates data and changes what appears on the page.</p>
+        </div>
+        <img class="hero-code" src="assets/javascript-console.png" width="1179" height="792" alt="Chrome Console shows button.click() increasing the completed task count from 0 to 1." fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="chapter-subnav html-contents">
+      <div class="wrap">
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#idea"><span class="toc-label">Concept</span></a>
+        <a href="#how"><span class="toc-label">Implementation</span></a>
+        <a href="#demo"><span class="toc-label">Demonstration</span></a>
+        <a href="#terms"><span class="toc-label">Reference</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="chapter-section html-concept" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Concept</p>
+          <h2 id="idea-title">What is JavaScript?</h2>
+          <p class="section-lede"><strong>JavaScript</strong> is a programming language that lets a web page respond to actions, work with data and update what you see.</p>
+        </header>
+        <div class="concept-definitions">
+          <p>A <strong>variable</strong> stores a value. In the counter below, <code>completed</code> starts at zero and increases with each click.</p>
+          <p>An <strong>event listener</strong> runs a function when something happens, such as a visitor clicking a button <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">(MDN contributors, 2026b)</a>.</p>
+          <p>The <strong>Document Object Model (DOM)</strong> represents the page as objects. Updating a button’s <code>textContent</code> changes its label on screen.</p>
+        </div>
+        <div class="html-intro">
+          <h3>Counting completed tasks</h3>
+          <figure class="html-map snippet-shot">
+            <figcaption>JavaScript code <a href="assets/javascript-0.png">Enlarge ↗</a></figcaption>
+            <a class="map-image" href="assets/javascript-0.png" aria-label="Enlarge count.js screenshot">
+              <img src="assets/javascript-0.png" width="1866" height="672" loading="lazy" alt="count.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>let completed = 0;
+const button = document.querySelector("button");
+
+button.addEventListener("click", () =&gt; {
+  completed += 1;
+  button.textContent = "Completed: " + completed;
+});</code></pre>
+          </figure>
+          <figure class="html-map">
+            <figcaption>Browser preview <a href="assets/javascript-example.html" target="_blank" rel="noopener">Open in new tab ↗</a></figcaption>
+            <a class="map-image" href="assets/javascript-preview.png">
+              <img src="assets/javascript-preview.png" width="1440" height="480" loading="lazy" alt="After one click the button reads Completed: 1. Open the example to try the counter.">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · Implementation</p>
+          <h2 id="how-title">How do web pages become interactive?</h2>
+          <p class="section-lede">The shopping cart uses the same principle as the counter. A click changes a value, then JavaScript updates the page. The following extracts focus on the cart logic and omit the code that highlights the examples.</p>
+        </header>
+        <div class="html-step">
+          <div>
+            <h3>How does the cart store each item?</h3>
+            <p>I used an array to keep the items in order. Each object holds a product name, a unit price in pounds and a quantity. The two pencil sets share one entry because they have the same price.</p>
+            <p>Keeping the unit price separate from the quantity means I can change the number of sets without changing the price of a single set.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/cart-items.png" aria-label="Enlarge items.js screenshot">
+              <img src="assets/cart-items.png" width="2388" height="648" loading="lazy" alt="items.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>let cart = [
+  { name: 'Notebook', price: 6, qty: 1 },
+  { name: 'Pencil set', price: 3, qty: 2 }
+];</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>What happens when the quantity changes?</h3>
+            <p>I assigned a click handler to each quantity button. The plus button passes <code>1</code> to <code>change()</code> and the minus button passes <code>-1</code>. Both handlers refer to the item in their own row.</p>
+            <p>I disabled the minus button at one and used <code>Math.max()</code> to enforce the same minimum in the function. Removing an item is a separate action.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/cart-quantity.png" aria-label="Enlarge quantity.js screenshot">
+              <img src="assets/cart-quantity.png" width="2388" height="1188" loading="lazy" alt="quantity.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function change(item, amount) {
+  item.qty = Math.max(1, item.qty + amount);
+  render();
+}
+
+// Inside the loop for each row
+minus.disabled = item.qty === 1;
+minus.onclick = () =&gt; change(item, -1);
+plus.onclick = () =&gt; change(item, 1);</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How is the total calculated?</h3>
+            <p>For each item, I multiply the unit price by the quantity. The <code>reduce()</code> method adds each result to a running sum, starting at zero <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">(MDN contributors, 2026a)</a>.</p>
+            <p>I calculate the total from the array each time the cart changes. Storing a second, separate total would mean updating it after every addition or removal.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/cart-total.png" aria-label="Enlarge total.js screenshot">
+              <img src="assets/cart-total.png" width="2388" height="864" loading="lazy" alt="total.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function total() {
+  return cart.reduce(
+    (sum, item) =&gt; sum + item.price * item.qty,
+    0
+  );
+}</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the page reflect a removal?</h3>
+            <p>The <code>filter()</code> method creates a new array that excludes the selected item. I then call <code>render()</code> to rebuild the visible rows and update the total.</p>
+            <p>The <code>output</code> element displays the result to two decimal places. I use <code>textContent</code> to change the text while leaving the surrounding page in place.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/cart-render.png" aria-label="Enlarge render.js screenshot">
+              <img src="assets/cart-render.png" width="2388" height="1080" loading="lazy" alt="render.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function remove(item) {
+  cart = cart.filter(row =&gt; row !== item);
+  render();
+}
+
+// Inside render()
+const output = basket.querySelector('output');
+output.textContent = '£' + total().toFixed(2);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · Demonstration</p>
+          <h2 id="demo-title">What happens when you click?</h2>
+        </header>
+        <div class="lab-stack">
+          <article class="browser lesson" id="lesson-heading">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 01</p>
+              <h3>DOM manipulation</h3>
+              <p>Edit the heading, then hide and show it. Check whether its text and colour are preserved.</p>
+            </div>
+
+            <div class="heading-pair">
+              <figure>
+                <figcaption>JavaScript snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-heading-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-heading-0.png" alt="const title = document.querySelector(&quot;h4&quot;);&#10;&#10;rename.onclick = () =&gt; {&#10;  title.textContent = &quot;Registration open&quot;;&#10;};&#10;&#10;paint.onclick = () =&gt; {&#10;  title.style.color = &quot;#0f72b8&quot;;&#10;};&#10;&#10;toggle.onclick = () =&gt; {&#10;  title.hidden = !title.hidden;&#10;};">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><h4>Registration closed</h4>
+                  <div class="lesson-actions"><button>Change text</button><button>Change colour</button><button>Hide</button><button>Reset</button></div></div>
+              </figure>
+            </div>
+          </article>
+          <article class="browser lesson" id="lesson-validate">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 02</p>
+              <h3>Form validation</h3>
+              <p>Leave the name blank or enter an incomplete email address. Correct the error and submit again. This example checks the entries locally and does not create an account.</p>
+            </div>
+
+            <div class="heading-pair">
+              <figure>
+                <figcaption>JavaScript snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-validate-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-validate-0.png" alt="function check(name, email) {&#10;  if (!name.value.trim()) {&#10;    return &quot;Enter your name.&quot;;&#10;  }&#10;  if (!email.value) {&#10;    return &quot;Enter your email address.&quot;;&#10;  }&#10;  if (email.validity.typeMismatch) {&#10;    return &quot;Check your email address.&quot;;&#10;  }&#10;  return &quot;Registration complete.&quot;;&#10;}">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><form class="lesson-fields" novalidate method="dialog">
+                  <label for="practiceName">Name</label>
+                  <input id="practiceName" name="person" autocomplete="name" required>
+                  <label for="practiceEmail">Email address</label>
+                  <input id="practiceEmail" type="email" name="email" autocomplete="email" required>
+                  <button>Register</button>
+                  <output role="status"></output>
+                  <small>Practice only. Your details stay on this page.</small>
+                </form></div>
+              </figure>
+            </div>
+          </article>
+          <article class="browser lesson" id="lesson-basket">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 03</p>
+              <h3>Shopping cart</h3>
+              <p>Change a quantity or remove an item to see how the total is recalculated.</p>
+            </div>
+
+            <div class="heading-pair">
+              <figure>
+                <figcaption>JavaScript snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-basket-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-basket-0.png" alt="function change(item, amount) {&#10;  item.qty = Math.max(1, item.qty + amount);&#10;  render();&#10;}&#10;&#10;function remove(item) {&#10;  cart = cart.filter(row =&gt; row !== item);&#10;  render();&#10;}&#10;&#10;function total() {&#10;  return cart.reduce((sum, item) =&gt;&#10;    sum + item.price * item.qty, 0);&#10;}">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><div class="basket-lines"></div>
+                  <div class="basket-total">Total <output aria-live="polite"></output></div>
+                  <button class="restore-cart">Reset cart</button></div>
+              </figure>
+            </div>
+          </article>
+        </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>The cart starts at £12 for one notebook at £6 and two pencil sets at £3 each. Increasing the notebook quantity to two raises the total to £18. Removing every item leaves an empty array. The initial value I supplied to <code>reduce()</code> then gives a total of £0.00.</p>
+          <p>The cart keeps its data in memory, so reloading the page restores the sample items. This makes the example easy to repeat. In a shop, a customer would expect the cart to persist, and the server would need to confirm prices before taking payment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Reference</p>
+          <h2 id="terms-title">JavaScript syntax and browser storage</h2>
+          <p class="section-lede">The examples cover values, array methods and browser APIs, including the methods used in the shopping cart.</p>
+        </header>
+        <div class="html-reference topic-reference">
+          <div class="term-group">
+            <h3>Values and functions</h3>
+            <table aria-label="Values and functions">
+              <thead>
+              <tr><th scope="col">Concept</th><th scope="col">Example</th><th scope="col">What it does</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">Variables</th><td><code>const name = 'Deep'; let score = 0;</code></td><td><code>const</code> cannot be reassigned; <code>let</code> can. Both are block-scoped.</td></tr>
+                <tr><th scope="row">Template literal</th><td><code>`Hello, ${name}!`</code></td><td>Builds a string with expressions embedded inside <code>${ }</code>.</td></tr>
+                <tr><th scope="row">Strict equality</th><td><code>a === b</code></td><td>Compares value and type without the type coercion of <code>==</code>.</td></tr>
+                <tr><th scope="row">Arrow function</th><td><code>(n) =&gt; n * 2</code></td><td>A concise function expression with no <code>this</code> of its own; ideal for callbacks.</td></tr>
+                <tr><th scope="row">Ternary</th><td><code>score &gt;= 40 ? 'pass' : 'retry'</code></td><td>A short <code>if / else</code> that returns one of two expressions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Arrays and objects</h3>
+            <table aria-label="Arrays and objects">
+              <thead>
+              <tr><th scope="col">Concept</th><th scope="col">Example</th><th scope="col">What it does</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row"><code>map</code></th><td><code>nums.map((n) =&gt; n * 10)</code></td><td>Returns a new array with the same length, each item transformed.</td></tr>
+                <tr><th scope="row"><code>filter</code></th><td><code>cart.filter(item =&gt; item.qty &gt; 1)</code></td><td>Returns a new array containing only the items that pass a test.</td></tr>
+                <tr><th scope="row"><code>find</code></th><td><code>cart.find(item =&gt; item.name === name)</code></td><td>Returns the first matching item, or <code>undefined</code> if none match.</td></tr>
+                <tr><th scope="row"><code>reduce</code></th><td><code>nums.reduce((sum, n) =&gt; sum + n, 0)</code></td><td>Combines the items into a single value, such as the total cost of a cart.</td></tr>
+                <tr><th scope="row">Spread</th><td><code>[...topics, 'CSS']</code></td><td>Copies an array or object into a new one; useful for updates without mutation.</td></tr>
+                <tr><th scope="row">Destructuring</th><td><code>const { name, done } = task;</code></td><td>Unpacks properties from an object or items from an array into variables.</td></tr>
+                <tr><th scope="row">Optional chaining</th><td><code>user?.profile?.name</code></td><td>Returns <code>undefined</code> instead of throwing if a value along the chain is missing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Data and browser APIs</h3>
+            <table aria-label="Data and browser APIs">
+              <thead>
+              <tr><th scope="col">Concept</th><th scope="col">Example</th><th scope="col">What it does</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">JSON</th><td><code>JSON.stringify(cart)</code> / <code>JSON.parse(text)</code></td><td>Converts data to JSON text and parses it back into a JavaScript value.</td></tr>
+                <tr><th scope="row"><code>try / catch</code></th><td><code>try { … } catch (error) { … }</code></td><td>Handles errors thrown at runtime so the rest of the page keeps working.</td></tr>
+                <tr><th scope="row"><code>async / await</code></th><td><code>const res = await fetch(url);</code></td><td>Waits for a Promise inside an async function without blocking the page.</td></tr>
+                <tr><th scope="row"><code>localStorage</code></th><td><code>localStorage.setItem(key, JSON.stringify(cart))</code></td><td>Saves string data in the browser that persists across reloads and visits.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lesson-notes">
+          <details>
+            <summary>References and further reading</summary>
+            <ul>
+              <li>MDN contributors (2026a). <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">Array.prototype.reduce()</a>. Accessed 17 December 2026.</li>
+              <li>MDN contributors (2026b). <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">EventTarget: addEventListener()</a>. Accessed 17 December 2026.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap project-links" aria-label="Chapter navigation">
+      <a href="bootstrap.html" rel="prev" aria-label="Previous page, Bootstrap"><span aria-hidden="true">←</span> Bootstrap</a>
+      <a href="index.html#topics">All sections</a>
+      <a href="full-stack.html" rel="next" aria-label="Next page, Full stack">Full stack <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

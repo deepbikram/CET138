@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Development · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="A browser simulation illustrates how a server validates participant IDs and returns data or an HTTP error.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico?v=logo3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo3">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="main.js?v=30a8e20ca44c" defer></script>
+</head>
+<body class="page page-fullstack" id="top" data-page="full-stack">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html" aria-current="page">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Full stack</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">Full Stack Development</h1>
+          <p class="lede">A participant lookup connects a browser, a server and a database. I built a JavaScript simulation to show how each part handles a request and why different inputs produce different responses.</p>
+        </div>
+        <img class="hero-code" src="assets/full-stack-network.png" width="1656" height="1029" alt="Chrome Network panel showing a sample JSON response for participant 42, Maya Gurung, with distance and power." fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="chapter-subnav html-contents">
+      <div class="wrap">
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#idea"><span class="toc-label">Concept</span></a>
+        <a href="#how"><span class="toc-label">Implementation</span></a>
+        <a href="#demo"><span class="toc-label">Demonstration</span></a>
+        <a href="#terms"><span class="toc-label">Reference</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="chapter-section html-concept" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Concept</p>
+          <h2 id="idea-title">What is full stack development?</h2>
+          <p class="section-lede"><strong>Full stack development</strong> connects the interface people use with the server logic and data storage behind it.</p>
+        </header>
+        <div class="concept-definitions">
+          <p>The <strong>front end</strong> runs in the browser. It collects an ID, requests a participant’s details and displays the result.</p>
+          <p>The <strong>back end</strong> handles requests through an application programming interface (API). It checks the input and decides which operations are allowed.</p>
+          <p>The <strong>database</strong> stores records. In this example, participant 42 is Maya Gurung. Her distance and power readings come from the same record.</p>
+          <p><strong>Implementation scope.</strong> I wrote the simulator in JavaScript to run entirely in the browser. It uses four predefined responses and does not connect to a database. The Chrome Network panel screenshot at the top of the page shows a separate request to a local test endpoint using the same sample data.</p>
+        </div>
+        <div class="html-intro">
+          <h3>A participant request and response</h3>
+          <figure class="html-map snippet-shot">
+            <figcaption>HTTP request and response <a href="assets/full-stack-0.png">Enlarge ↗</a></figcaption>
+            <a class="map-image" href="assets/full-stack-0.png" aria-label="Enlarge participant.http screenshot">
+              <img src="assets/full-stack-0.png" width="1866" height="924" loading="lazy" alt="participant.http in VS Code">
+            </a>
+            <pre class="snippet-text"><code>GET /api/participants/42 HTTP/1.1
+Host: example.org
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "id": 42, "firstName": "Maya",
+  "lastName": "Gurung", "distanceKm": 18.4,
+  "powerW": 212 }</code></pre>
+          </figure>
+          <figure class="html-map">
+            <figcaption>Browser preview <a href="assets/full-stack-example.html" target="_blank" rel="noopener">Open in new tab ↗</a></figcaption>
+            <a class="map-image" href="assets/full-stack-preview.png">
+              <img src="assets/full-stack-preview.png" width="1440" height="636" loading="lazy" alt="Participant 42, Maya Gurung, appears with a distance of 18.4 km and power of 212 W.">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · Implementation</p>
+          <h2 id="how-title">How do the front end and back end communicate?</h2>
+          <p class="section-lede">The browser sends an <strong>HTTP request</strong> for a participant’s record. The server checks the ID, queries the database and sends a response. The examples below illustrate the steps a server would perform <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">(MDN contributors, 2026)</a>.</p>
+        </header>
+        <div class="html-step">
+          <div>
+            <h3>What does the browser send?</h3>
+            <p>To find participant 42, a client can send a <code>GET</code> request to <code>/api/participants/42</code>. The ID in the path identifies the record.</p>
+            <p>The browser waits for the response. A missing record still produces an HTTP response, so the client checks <code>response.ok</code> before using the data <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">(MDN contributors, 2025)</a>.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-1.png" aria-label="Enlarge client.js screenshot">
+              <img src="assets/full-stack-1.png" width="1866" height="924" loading="lazy" alt="client.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>async function loadParticipant(id) {
+  const response = await fetch(
+    "/api/participants/" + id
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return response.json();
+}</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>Why check the ID on the server?</h3>
+            <p>A request can reach a server without going through the form. This route accepts positive whole numbers and rejects <code>abc</code> before querying the database.</p>
+            <p>An edit needs separate checks. The server must identify the user and check whether they are allowed to change the record.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-2.png" aria-label="Enlarge server.js screenshot">
+              <img src="assets/full-stack-2.png" width="1866" height="924" loading="lazy" alt="server.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function validId(value) {
+  return /^[1-9][0-9]*$/.test(value)
+    &amp;&amp; Number.isSafeInteger(Number(value));
+}
+
+if (!validId(req.params.id)) {
+  return res.status(400).json({
+    error: "Invalid participant ID"
+  });
+}</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the database find a participant?</h3>
+            <p>The server passes the validated ID separately from the SQL. In this PostgreSQL example, <code>$1</code> represents that parameter.</p>
+            <p>A matching row supplies the participant’s name and ride data. If no row matches, the server can return <code>404 Not Found</code>.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-3.png" aria-label="Enlarge participant.sql screenshot">
+              <img src="assets/full-stack-3.png" width="1866" height="420" loading="lazy" alt="participant.sql in VS Code">
+            </a>
+            <pre class="snippet-text"><code>SELECT id, first_name, last_name,
+       distance_km, power_w
+FROM participant
+WHERE id = $1;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the response become visible?</h3>
+            <p>The API converts the database row to JSON. The browser reads the fields and updates the page with the participant’s name.</p>
+            <p>This JavaScript module shows a fallback if the request fails. The simulator also exposes the status code and response body.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-4.png" aria-label="Enlarge render.js screenshot">
+              <img src="assets/full-stack-4.png" width="1866" height="840" loading="lazy" alt="render.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>const result = document.querySelector("#result");
+
+try {
+  const rider = await loadParticipant(42);
+  result.textContent =
+    rider.firstName + " " + rider.lastName;
+} catch (error) {
+  result.textContent = "Could not load rider.";
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · Demonstration</p>
+          <h2 id="demo-title">Looking up a participant</h2>
+          <p class="section-lede">Choose a request to see how the simulated API handles it.</p>
+        </header>
+
+        <div class="request-study">
+          <fieldset id="journeyForm">
+            <legend>Request</legend>
+            <label><input type="radio" name="scenario" value="ok" checked> Find participant 42</label>
+            <label><input type="radio" name="scenario" value="missing"> Find participant 999</label>
+            <label><input type="radio" name="scenario" value="invalid"> Try “abc” as the ID</label>
+            <label><input type="radio" name="scenario" value="unauthorised"> Edit a reading as a guest</label>
+          </fieldset>
+          <div class="request-result">
+            <h3>Response</h3>
+            <div aria-live="polite" aria-atomic="true">
+              <code id="reqPathText"></code>
+              <strong id="reqStatus"></strong>
+              <p id="reqResultText"></p>
+            </div>
+            <details>
+              <summary>View JSON</summary>
+              <pre id="reqJson"></pre>
+            </details>
+          </div>
+        </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>Both <code>abc</code> and <code>999</code> fail to return a participant, but for different reasons. The server can reject <code>abc</code> before a lookup because it is not a number. Only a search for the valid ID <code>999</code> establishes that the record is missing.</p>
+          <p>The simulation makes the distinction between a 400 and a 404 response visible. Its responses are predefined, so it cannot establish whether a real server enforces access restrictions. I would test that separately by sending an unauthenticated edit request and checking that the stored reading remains unchanged.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Reference</p>
+          <h2 id="terms-title">Full stack terminology</h2>
+          <p class="section-lede">These terms describe the parts of a web application and the messages they exchange.</p>
+        </header>
+        <div class="html-reference topic-reference">
+          <div class="term-group">
+            <h3>Application layers</h3>
+            <table aria-label="Application layers">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">Front end</th><td>The part of the application that runs in the browser and handles presentation and interaction.</td></tr>
+                <tr><th scope="row">Back end</th><td>The server-side part that receives requests, applies business rules, authenticates users and sends responses.</td></tr>
+                <tr><th scope="row">Full-stack developer</th><td>Someone who can work across the front end, back end and database, and understands how the layers connect.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Requests and responses</h3>
+            <table aria-label="Requests and responses">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">HTTP</th><td>The protocol browsers and servers use to exchange requests and responses. A request includes a method such as GET. A response includes a status code such as 200.</td></tr>
+                <tr><th scope="row">API</th><td>An <em>application programming interface</em> defines how software components communicate. This example uses HTTP requests and JSON responses.</td></tr>
+                <tr><th scope="row">JSON</th><td><em>JavaScript Object Notation</em>, a lightweight text format for structured data such as objects, arrays, strings and numbers.</td></tr>
+                <tr><th scope="row">Status code</th><td>A three-digit number in a response. <code>2xx</code> means success, <code>4xx</code> a client problem, <code>5xx</code> a server problem.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Data access</h3>
+            <table aria-label="Data access">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">SQL</th><td><em>Structured Query Language</em>, used to create, read, update and delete data in relational databases.</td></tr>
+                <tr><th scope="row">Parameterised query</th><td>A query with placeholders such as <code>?</code> whose values are supplied separately. This keeps input values separate from the query instructions.</td></tr>
+                <tr><th scope="row">ORM</th><td>An <em>object-relational mapper</em> is a library that lets server code work with database tables as objects instead of writing raw SQL.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lesson-notes">
+          <details>
+            <summary>References and further reading</summary>
+            <ul>
+              <li>MDN contributors (2025). <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Using the Fetch API</a>. Accessed 17 December 2026.</li>
+              <li>MDN contributors (2026). <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">Overview of HTTP</a>. Accessed 17 December 2026.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap project-links" aria-label="Chapter navigation">
+      <a href="javascript.html" rel="prev" aria-label="Previous page, JavaScript"><span aria-hidden="true">←</span> JavaScript</a>
+      <a href="index.html#topics">All sections</a>
+      <a href="index.html" rel="next" aria-label="Next page, Home">Home <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

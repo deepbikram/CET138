@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Framework · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Explore the Bootstrap grid, form classes, modals and collapsible answers.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico?v=logo3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo3">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Bootstrap loads first, then the site stylesheet so our own rules can win where they overlap. -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="main.js?v=30a8e20ca44c" defer></script>
+</head>
+<body class="page page-bootstrap" id="top" data-page="bootstrap">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Bootstrap</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">Bootstrap Framework</h1>
+          <p class="lede">I used Bootstrap to lay out workshop sessions and build a registration form. The grid adapts to the screen width, while the modal lets visitors register without leaving the page.</p>
+        </div>
+        <img class="hero-code" src="assets/bootstrap-breakpoints.png" width="1560" height="954" alt="The same four subjects appear in one column at 390px, two at 768px and four at 1024px." fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="chapter-subnav html-contents">
+      <div class="wrap">
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#idea"><span class="toc-label">Concept</span></a>
+        <a href="#how"><span class="toc-label">Implementation</span></a>
+        <a href="#demo"><span class="toc-label">Demonstration</span></a>
+        <a href="#terms"><span class="toc-label">Reference</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="chapter-section html-concept" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Concept</p>
+          <h2 id="idea-title">What is Bootstrap?</h2>
+          <p class="section-lede"><strong>Bootstrap</strong> is a front-end framework that provides CSS classes and JavaScript components for building responsive web pages.</p>
+        </header>
+        <div class="concept-definitions">
+          <p>Bootstrap’s default <strong>grid</strong> divides a row into 12 columns. A card can take the full row on a phone and share it with three other cards on a larger screen <a href="https://getbootstrap.com/docs/5.3/layout/grid/">(Bootstrap team, n.d.-a)</a>.</p>
+          <p>A <strong>utility class</strong> applies a specific style. For example, <code>p-3</code> adds padding on all four sides.</p>
+          <p>A <strong>component</strong> combines styles and structure. Below, <code>btn</code> provides the button shape and <code>btn-primary</code> adds the primary colour.</p>
+        </div>
+        <div class="html-intro">
+          <h3>Styling a button with Bootstrap</h3>
+          <figure class="html-map snippet-shot">
+            <figcaption>HTML with Bootstrap <a href="assets/bootstrap-0.png">Enlarge ↗</a></figcaption>
+            <a class="map-image" href="assets/bootstrap-0.png" aria-label="Enlarge button.html screenshot">
+              <img src="assets/bootstrap-0.png" width="1866" height="756" loading="lazy" alt="button.html in VS Code">
+            </a>
+            <pre class="snippet-text"><code>&lt;button type="button"&gt;
+  Open details
+&lt;/button&gt;
+
+&lt;button type="button"
+        class="btn btn-primary"&gt;
+  Open details
+&lt;/button&gt;</code></pre>
+          </figure>
+          <figure class="html-map">
+            <figcaption>Browser preview <a href="assets/bootstrap-example.html" target="_blank" rel="noopener">Open in new tab ↗</a></figcaption>
+            <a class="map-image" href="assets/bootstrap-preview.png">
+              <img src="assets/bootstrap-preview.png" width="1440" height="654" loading="lazy" alt="Two Open details buttons show the difference between a default button and a blue Bootstrap primary button.">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · Implementation</p>
+          <h2 id="how-title">How are responsive layouts built?</h2>
+          <p class="section-lede">I used <strong>Bootstrap’s grid</strong> to show one session per row on phones, two on wider screens and four on large displays. The stylesheet and JavaScript bundle load locally.</p>
+        </header>
+        <div class="html-step">
+          <div>
+            <h3>How do the columns respond to screen size?</h3>
+            <p>Each session starts at 12 of 12 columns. At 576px, <code>col-sm-6</code> gives each item half a row. At 992px, <code>col-lg-3</code> gives it a quarter.</p>
+            <p>Repeat the column for each session. The <code>g-3</code> class adds space between rows and columns.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/bootstrap-1.png" aria-label="Enlarge grid.html screenshot">
+              <img src="assets/bootstrap-1.png" width="1866" height="756" loading="lazy" alt="grid.html in VS Code">
+            </a>
+            <pre class="snippet-text"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-sm-6 col-lg-3"&gt;
+    HTML
+  &lt;/div&gt;
+  &lt;div class="col-12 col-sm-6 col-lg-3"&gt;
+    CSS
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How do the buttons stay aligned?</h3>
+            <p>The card fills its column with <code>h-100</code>. Its body uses a vertical flex layout so the title, room and button stack.</p>
+            <p>The automatic top margin on the button takes up the remaining space. Cards with different amounts of text can still line up.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/bootstrap-2.png" aria-label="Enlarge session.html screenshot">
+              <img src="assets/bootstrap-2.png" width="1866" height="840" loading="lazy" alt="session.html in VS Code">
+            </a>
+            <pre class="snippet-text"><code>&lt;article class="card h-100"&gt;
+  &lt;div class="card-body d-flex flex-column"&gt;
+    &lt;h3 class="card-title"&gt;CSS layouts&lt;/h3&gt;
+    &lt;p&gt;Studio B&lt;/p&gt;
+    &lt;button class="btn btn-primary mt-auto"&gt;
+      Open details
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does a button open a dialog?</h3>
+            <p>Bootstrap’s JavaScript looks for the modal whose ID matches <code>data-bs-target</code>. The CSS handles its appearance <a href="https://getbootstrap.com/docs/5.3/components/modal/">(Bootstrap team, n.d.-b)</a>.</p>
+            <p>The registration example below uses the same pattern with <code>#registration</code> as its target.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/bootstrap-3.png" aria-label="Enlarge details.html screenshot">
+              <img src="assets/bootstrap-3.png" width="1866" height="588" loading="lazy" alt="details.html in VS Code">
+            </a>
+            <pre class="snippet-text"><code>&lt;button type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#sessionModal"&gt;
+  Open details
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the colour switch work?</h3>
+            <p>Bootstrap 5.3 uses <code>data-bs-theme</code> to choose a set of colour variables. JavaScript changes that attribute when the visitor switches modes.</p>
+            <p>Applying the attribute to a single container keeps the rest of the page unchanged.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/bootstrap-4.png" aria-label="Enlarge theme.js screenshot">
+              <img src="assets/bootstrap-4.png" width="1866" height="672" loading="lazy" alt="theme.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>const panel =
+  document.querySelector("#bsSandbox");
+
+function switchTheme() {
+  const dark = panel.dataset.bsTheme === "dark";
+  panel.dataset.bsTheme = dark ? "light" : "dark";
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · Demonstration</p>
+          <h2 id="demo-title">How does Bootstrap change a page?</h2>
+        </header>
+        <div class="lab-stack">
+          <article class="browser lesson" id="lesson-grid">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 01</p>
+              <h3>Responsive grid</h3>
+              <p>Switch screen sizes to see how the same four subjects fit into one, two or four columns.</p>
+            </div>
+            <div class="heading-options" role="group" aria-label="Preview width"><button type="button" aria-pressed="true">Mobile</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Desktop</button></div>
+            <div class="heading-pair">
+              <figure>
+                <figcaption>HTML snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-grid-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-grid-0.png" alt="&lt;div class=&quot;row g-2&quot;&gt;&#10;  &lt;div class=&quot;col-12 col-sm-6 col-lg-3&quot;&gt;&#10;    HTML&#10;  &lt;/div&gt;&#10;  &lt;div class=&quot;col-12 col-sm-6 col-lg-3&quot;&gt;&#10;    CSS&#10;  &lt;/div&gt;&#10;  &lt;div class=&quot;col-12 col-sm-6 col-lg-3&quot;&gt;&#10;    JavaScript&#10;  &lt;/div&gt;&#10;  &lt;div class=&quot;col-12 col-sm-6 col-lg-3&quot;&gt;&#10;    Bootstrap&#10;  &lt;/div&gt;&#10;&lt;/div&gt;">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><div class="grid-window"><iframe title="Bootstrap grid at the selected width"></iframe></div>
+                  <output aria-live="polite"></output></div>
+              </figure>
+            </div>
+          </article>
+          <article class="browser lesson" id="lesson-plain">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 02</p>
+              <h3>Styling a form</h3>
+              <p>Switch between plain HTML and Bootstrap to compare the label, input and button.</p>
+            </div>
+            <div class="heading-options" role="group" aria-label="Form style"><button type="button" aria-pressed="true">Plain HTML</button><button type="button" aria-pressed="false">Bootstrap</button></div>
+            <div class="heading-pair">
+              <figure>
+                <figcaption>HTML snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-plain-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-plain-0.png" alt="&lt;form&gt;&#10;  &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;&#10;  &lt;input id=&quot;email&quot; type=&quot;email&quot; required&gt;&#10;  &lt;button&gt;Subscribe&lt;/button&gt;&#10;&lt;/form&gt;">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><iframe title="Subscription form"></iframe>
+                  <template><form>
+  <label for="email" class="form-label">
+    Email address
+  </label>
+  <input id="email" type="email" required
+         class="form-control mb-3">
+  <button class="btn btn-primary">
+    Subscribe
+  </button>
+</form></template>
+                  <output aria-live="polite"></output></div>
+              </figure>
+            </div>
+          </article>
+          <article class="browser lesson" id="lesson-dialog">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 03</p>
+              <h3>Modal and collapse</h3>
+              <p>Expand a question in place or open the registration form in a separate dialog.</p>
+            </div>
+
+            <div class="heading-pair">
+              <figure>
+                <figcaption>HTML snippet</figcaption>
+                <a class="lesson-shot" href="assets/lesson-dialog-0.png" target="_blank" rel="noopener">
+                  <img src="assets/lesson-dialog-0.png" alt="&lt;button data-bs-toggle=&quot;modal&quot;&#10;        data-bs-target=&quot;#registration&quot;&gt;&#10;  Register&#10;&lt;/button&gt;&#10;&#10;&lt;button data-bs-toggle=&quot;collapse&quot;&#10;        data-bs-target=&quot;#cost&quot;&gt;&#10;  Is the workshop free?&#10;&lt;/button&gt;&#10;&lt;div class=&quot;collapse&quot; id=&quot;cost&quot;&gt;&#10;  Yes, all places are free.&#10;&lt;/div&gt;">
+                </a>
+              </figure>
+              <figure>
+                <figcaption>Browser preview</figcaption>
+                <div class="lesson-output"><h4>Web design workshop</h4>
+                  <p>Friday, 10 am · Studio A</p>
+                  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registration">Register</button>
+                  <output aria-live="polite"></output>
+                  <button class="faq" data-bs-toggle="collapse" data-bs-target="#cost" aria-expanded="false" aria-controls="cost">Is the workshop free?</button>
+                  <div class="collapse" id="cost">Yes, all places are free.</div>
+                  <button class="faq" data-bs-toggle="collapse" data-bs-target="#kit" aria-expanded="false" aria-controls="kit">What should I bring?</button>
+                  <div class="collapse" id="kit">Bring a laptop with a browser and a text editor.</div></div>
+              </figure>
+            </div>
+          </article>
+          <div class="modal fade" id="registration" tabindex="-1" aria-labelledby="registerTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <form class="modal-content" method="dialog">
+                <div class="modal-header">
+                  <h2 class="modal-title fs-4" id="registerTitle">Web design workshop</h2>
+                  <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lesson-fields">
+                  <label for="workshopName">Name</label>
+                  <input id="workshopName" name="person" autocomplete="name" required>
+                  <label for="workshopEmail">Email address</label>
+                  <input id="workshopEmail" type="email" name="email" autocomplete="email" required>
+                  <small>Practice form. No details are sent.</small>
+                </div>
+                <div class="modal-footer"><button class="btn btn-primary">Confirm registration</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>In the screenshot, the four subjects occupy four rows at 390px and one row at 1024px. I made that change with column classes while keeping the reading order the same at both widths.</p>
+          <p>The form comparison also shows a limit of the framework. The classes give the fields consistent spacing and borders, but I still need to provide meaningful labels and decide how to handle invalid entries. For the rest of the portfolio I used custom CSS to control the typography and spacing directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Reference</p>
+          <h2 id="terms-title">Bootstrap classes and components</h2>
+          <p class="section-lede">These classes control the grid, spacing and interactive components used in the workshop examples.</p>
+        </header>
+        <div class="html-reference topic-reference">
+          <div class="term-group">
+            <h3>Responsive grid</h3>
+            <table aria-label="Responsive grid">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">Container</th><td>A wrapper that centres content and sets responsive maximum widths. <code>.container</code> is fixed-width per breakpoint; <code>.container-fluid</code> is always full width.</td></tr>
+                <tr><th scope="row">Row</th><td>A horizontal wrapper inside a container. Rows use flexbox with negative horizontal margins and hold one or more columns.</td></tr>
+                <tr><th scope="row">Column</th><td>A child of a row that spans between 1 and 12 grid units using classes such as <code>col-12</code> or <code>col-lg-3</code>.</td></tr>
+                <tr><th scope="row">Breakpoint</th><td>A viewport width where the layout changes: <code>xs</code> 0, <code>sm</code> 576 px, <code>md</code> 768 px, <code>lg</code> 992 px, <code>xl</code> 1200 px, <code>xxl</code> 1400 px.</td></tr>
+                <tr><th scope="row">Infix</th><td>The short code placed in a class name to set its breakpoint, e.g. <code>sm</code> in <code>col-sm-6</code> or <code>lg</code> in <code>d-lg-flex</code>.</td></tr>
+                <tr><th scope="row">Gutter</th><td>The spacing between columns and rows, controlled with gutter classes such as <code>g-3</code>, <code>gx-3</code> or <code>gy-2</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Styling and components</h3>
+            <table aria-label="Styling and components">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">Utility class</th><td>A single-purpose class for one CSS property, such as <code>p-3</code>, <code>d-flex</code>, <code>gap-2</code>, <code>text-body-secondary</code> or <code>rounded-2</code>.</td></tr>
+                <tr><th scope="row">Component</th><td>A reusable styled interface piece such as a button, card, alert, badge, navbar, progress bar, modal or accordion.</td></tr>
+                <tr><th scope="row">Reboot</th><td>Bootstrap’s lightweight CSS reset that normalises browser defaults for typography, lists, forms and box-sizing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Themes and scripts</h3>
+            <table aria-label="Themes and scripts">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">CSS custom property</th><td>A variable such as <code>--bs-primary</code> that Bootstrap 5 exposes and that can be overridden to theme components.</td></tr>
+                <tr><th scope="row">Colour mode</th><td>Bootstrap 5.3’s light and dark themes, switched for a subtree with <code>data-bs-theme="light"</code> or <code>"dark"</code>.</td></tr>
+                <tr><th scope="row">Bundle</th><td><code>bootstrap.bundle.min.js</code> includes Bootstrap’s JavaScript plugins and the Popper positioning library.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lesson-notes">
+          <details>
+            <summary>References and further reading</summary>
+            <ul>
+              <li>Bootstrap team (n.d.-a). <a href="https://getbootstrap.com/docs/5.3/layout/grid/">Grid system, Bootstrap 5.3</a>. Accessed 17 December 2026.</li>
+              <li>Bootstrap team (n.d.-b). <a href="https://getbootstrap.com/docs/5.3/components/modal/">Modal, Bootstrap 5.3</a>. Accessed 17 December 2026.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap project-links" aria-label="Chapter navigation">
+      <a href="css.html" rel="prev" aria-label="Previous page, CSS"><span aria-hidden="true">←</span> CSS</a>
+      <a href="index.html#topics">All sections</a>
+      <a href="javascript.html" rel="next" aria-label="Next page, JavaScript">JavaScript <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
